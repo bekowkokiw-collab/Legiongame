@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Legion Cyber Arena — Компьютерный клуб</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      background-color: #090b10;
+      background-image:
+        radial-gradient(circle at 20% 0%, rgba(56, 189, 248, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 50% 100%, rgba(34, 197, 94, 0.10) 0%, transparent 50%);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.045);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .action-card {
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .action-card:active {
+      transform: scale(0.975);
+    }
+    .neon-ring {
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.22), inset 0 0 14px rgba(168, 85, 247, 0.18);
+    }
+  </style>
+</head>
+<body class="min-h-screen text-white flex flex-col items-center justify-between px-4 py-8 selection:bg-sky-500/30">
+
+  <!-- Основной контейнер мобильной карточки -->
+  <main class="w-full max-w-md mx-auto flex flex-col gap-5">
+
+    <!-- Шапка клуба -->
+    <header class="text-center pt-2 pb-1">
+      <div class="relative w-20 h-20 mx-auto mb-4 rounded-3xl glass-card neon-ring flex items-center justify-center">
+        <!-- SVG Иконка геймерского контроллера -->
+        <svg class="w-10 h-10 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="6" y1="12" x2="10" y2="12"></line>
+          <line x1="8" y1="10" x2="8" y2="14"></line>
+          <line x1="15" y1="13" x2="15.01" y2="13"></line>
+          <line x1="18" y1="11" x2="18.01" y2="11"></line>
+          <rect x="2" y="6" width="20" height="12" rx="6"></rect>
+        </svg>
+        <span class="absolute -bottom-1 -right-1 flex h-3.5 w-3.5">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-emerald-500 border-2 border-[#090b10]"></span>
+        </span>
+      </div>
+
+      <h1 id="ui-name" class="text-2xl sm:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-100 to-sky-300 bg-clip-text text-transparent">
+        Legion Cyber Arena
+      </h1>
+      <p id="ui-subtitle" class="text-sm text-slate-400 mt-1.5 font-medium">
+        ул. Толе би, 191 · Компьютерный клуб
+      </p>
+    </header>
+
+    <!-- Опциональный блок Wi-Fi (включается владельцем в настройках) -->
+    <section id="wifi-section" class="hidden glass-card rounded-2xl p-4 border border-sky-500/25">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-sky-400 flex items-center gap-1.5">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+            <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+            <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+            <line x1="12" y1="20" x2="12.01" y2="20"></line>
+          </svg>
+          Бесплатный Wi-Fi
+        </span>
+        <span id="ui-wifi-name" class="text-xs text-slate-300 font-semibold">Legion_5G</span>
+      </div>
+      <div class="flex items-center justify-between gap-3 bg-black/40 rounded-xl px-3.5 py-2.5 border border-white/5">
+        <code id="ui-wifi-pass" class="text-base font-bold text-white tracking-wide select-all">legion2026</code>
+        <button type="button" onclick="copyWifiPass()" class="px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-bold transition cursor-pointer shrink-0">
+          Копировать
+        </button>
+      </div>
+    </section>
+
+    <!-- Основные кнопки-карточки для гостей -->
+    <section class="flex flex-col gap-3.5" aria-label="Ссылки клуба">
+
+      <!-- WhatsApp -->
+      <a id="btn-wa" href="https://wa.me/77474607852" target="_blank" rel="noopener noreferrer"
+         class="action-card glass-card hover:bg-emerald-500/10 hover:border-emerald-400/40 rounded-2xl p-4 flex items-center justify-between group">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-400 shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.475 1.331 4.988L2 22l5.184-1.359a9.927 9.927 0 0 0 4.847 1.258h.004c5.515 0 9.969-4.453 9.969-9.969A9.934 9.934 0 0 0 19.08 4.92 9.903 9.903 0 0 0 12.031 2zm5.822 14.129c-.246.693-1.428 1.326-1.976 1.408-.506.076-1.147.108-1.85-.115-.426-.135-.973-.316-1.674-.619-2.945-1.271-4.868-4.236-5.015-4.432-.146-.196-1.197-1.592-1.197-3.037 0-1.445.758-2.156 1.027-2.45.269-.294.587-.367.783-.367.196 0 .391.002.562.01.18.009.422-.068.66.504.245.588.832 2.033.905 2.18.074.147.123.318.025.514-.098.196-.147.318-.294.49-.147.171-.309.383-.441.514-.147.147-.3.306-.129.6.171.294.761 1.255 1.634 2.033 1.123 1.001 2.069 1.311 2.363 1.458.294.147.465.122.636-.074.171-.196.734-.857.93-1.151.196-.294.391-.245.66-.147.269.098 1.713.808 2.007.955.294.147.49.22.563.343.073.122.073.71-.173 1.403z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="font-bold text-base text-white">WhatsApp</div>
+            <div class="text-xs text-slate-400">Бронь ПК и быстрый ответ</div>
+          </div>
+        </div>
+        <svg class="w-5 h-5 text-slate-500 group-hover:text-emerald-400 group-hover:translate-x-0.5 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </a>
+
+      <!-- TikTok -->
+      <a id="btn-tt" href="https://www.tiktok.com/@legion_cyber.arena5" target="_blank" rel="noopener noreferrer"
+         class="action-card glass-card hover:bg-fuchsia-500/10 hover:border-fuchsia-400/40 rounded-2xl p-4 flex items-center justify-between group">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center text-white shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="font-bold text-base text-white">TikTok</div>
+            <div class="text-xs text-slate-400">@legion_cyber.arena5 · Хайлайты и акции</div>
+          </div>
+        </div>
+        <svg class="w-5 h-5 text-slate-500 group-hover:text-fuchsia-400 group-hover:translate-x-0.5 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </a>
+
+      <!-- 2ГИС -->
+      <a id="btn-2gis" href="https://2gis.kz/almaty/geo/70000001051305074" target="_blank" rel="noopener noreferrer"
+         class="action-card glass-card hover:bg-lime-500/10 hover:border-lime-400/40 rounded-2xl p-4 flex items-center justify-between group">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-xl bg-lime-500/20 border border-lime-400/30 flex items-center justify-center text-lime-400 shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+          </div>
+          <div>
+            <div class="font-bold text-base text-white">Открыть в 2ГИС</div>
+            <div class="text-xs text-slate-400">Маршрут, график и отзывы</div>
+          </div>
+        </div>
+        <svg class="w-5 h-5 text-slate-500 group-hover:text-lime-400 group-hover:translate-x-0.5 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </a>
+
+      <!-- Опциональная кнопка чаевых (включается владельцем в настройках) -->
+      <a id="btn-tips" href="https://kaspi.kz" target="_blank" rel="noopener noreferrer"
+         class="hidden action-card glass-card hover:bg-amber-500/10 hover:border-amber-400/40 rounded-2xl p-4 flex items-center justify-between group">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/20 border border-amber-400/30 flex items-center justify-center text-amber-400 shrink-0">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="font-bold text-base text-white">Оставить чаевые</div>
+            <div class="text-xs text-slate-400">Поблагодарить администратора</div>
+          </div>
+        </div>
+        <svg class="w-5 h-5 text-slate-500 group-hover:text-amber-400 group-hover:translate-x-0.5 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </a>
+
+    </section>
+  </main>
+
+  <!-- Нижняя панель владельца -->
+  <footer class="w-full max-w-md mx-auto pt-8 pb-2 text-center">
+    <button type="button" onclick="openPinModal()"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-medium text-slate-400 hover:text-white bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.07] transition cursor-pointer">
+      <svg class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+      </svg>
+      Изменить данные (для владельца)
+    </button>
+  </footer>
+
+  <!-- Модальное окно ввода PIN-кода -->
+  <div id="pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="w-full max-w-sm rounded-3xl bg-[#121620] border border-white/10 p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-lg font-bold text-white">Вход для владельца</h2>
+        <button type="button" onclick="closePinModal()" class="text-slate-400 hover:text-white p-1 cursor-pointer">✕</button>
+      </div>
+      <p class="text-xs text-slate-400 mb-4">
+        Введите PIN-код для редактирования карточки. <span class="text-sky-400">(Для теста: 1234)</span>
+      </p>
+      <input id="pin-input" type="password" inputmode="numeric" maxlength="8" placeholder="••••"
+             class="w-full text-center text-2xl tracking-[0.4em] font-bold px-4 py-3 rounded-2xl bg-black/50 border border-white/15 text-white focus:outline-none focus:border-sky-400 mb-2" />
+      <p id="pin-error" class="hidden text-xs text-rose-400 text-center mb-3">Неверный PIN-код. Попробуйте 1234.</p>
+      <div class="flex gap-2.5 mt-4">
+        <button type="button" onclick="closePinModal()" class="flex-1 py-3 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 text-sm font-semibold cursor-pointer">
+          Отмена
+        </button>
+        <button type="button" onclick="verifyPin()" class="flex-1 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-sm font-bold cursor-pointer">
+          Войти
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно редактирования данных -->
+  <div id="edit-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl bg-[#121620] border border-white/10 p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-bold text-white">Настройки карточки</h2>
+        <button type="button" onclick="closeEditModal()" class="text-slate-400 hover:text-white p-1 cursor-pointer">✕</button>
+      </div>
+
+      <div class="space-y-3.5 text-sm">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Название клуба</label>
+          <input id="in-name" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-white focus:outline-none focus:border-sky-400" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Адрес / подзаголовок</label>
+          <input id="in-subtitle" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-white focus:outline-none focus:border-sky-400" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Ссылка на WhatsApp</label>
+          <input id="in-wa" type="url" class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-white focus:outline-none focus:border-sky-400" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Ссылка на TikTok</label>
+          <input id="in-tt" type="url" class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-white focus:outline-none focus:border-sky-400" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Ссылка на 2ГИС</label>
+          <input id="in-gis" type="url" class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/15 text-white focus:outline-none focus:border-sky-400" />
+        </div>
+
+        <!-- Дополнительный блок: Wi-Fi -->
+        <div class="pt-2 border-t border-white/10">
+          <label class="flex items-center justify-between cursor-pointer py-1">
+            <span class="text-xs font-semibold text-slate-200">Показывать блок Wi-Fi</span>
+            <input id="in-wifi-enabled" type="checkbox" onchange="toggleExtraFields()" class="w-4 h-4 accent-sky-500 rounded" />
+          </label>
+          <div id="extra-wifi-fields" class="hidden grid grid-cols-2 gap-2.5 mt-2">
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Имя сети</label>
+              <input id="in-wifi-name" type="text" placeholder="Legion_5G" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/15 text-white text-xs" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Пароль</label>
+              <input id="in-wifi-pass" type="text" placeholder="legion2026" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/15 text-white text-xs" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Дополнительный блок: Чаевые -->
+        <div class="pt-2 border-t border-white/10">
+          <label class="flex items-center justify-between cursor-pointer py-1">
+            <span class="text-xs font-semibold text-slate-200">Показывать кнопку «Чаевые»</span>
+            <input id="in-tips-enabled" type="checkbox" onchange="toggleExtraFields()" class="w-4 h-4 accent-amber-500 rounded" />
+          </label>
+          <div id="extra-tips-fields" class="hidden mt-2">
+            <label class="block text-[11px] text-slate-400 mb-1">Ссылка на чаевые (Kaspi / сервис)</label>
+            <input id="in-tips-url" type="url" placeholder="https://kaspi.kz" class="w-full px-3 py-2 rounded-xl bg-black/50 border border-white/15 text-white text-xs" />
+          </div>
+        </div>
+      </div>
+
+      <div class="flex gap-2.5 mt-6">
+        <button type="button" onclick="closeEditModal()" class="flex-1 py-3 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 text-sm font-semibold cursor-pointer">
+          Отмена
+        </button>
+        <button type="button" onclick="saveSettings()" class="flex-1 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-bold cursor-pointer">
+          Сохранить
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Всплывающее уведомление (Toast) -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200">
+    <div id="toast-text" class="px-4 py-2.5 rounded-full bg-white text-slate-950 text-xs font-bold shadow-xl">
+      Сохранено
+    </div>
+  </div>
+
+  <script>
+    const OWNER_PIN = "1234";
+    const STORAGE_KEY = "legion_cyber_arena_nfc_v1";
+
+    const DEFAULT_DATA = {
+      name: "Legion Cyber Arena",
+      subtitle: "ул. Толе би, 191 · Компьютерный клуб",
+      wa: "https://wa.me/77474607852",
+      tt: "https://www.tiktok.com/@legion_cyber.arena5",
+      gis: "https://2gis.kz/almaty/geo/70000001051305074",
+      wifiEnabled: false,
+      wifiName: "Legion_5G",
+      wifiPass: "legion2026",
+      tipsEnabled: false,
+      tipsUrl: "https://kaspi.kz"
+    };
+
+    function loadData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? { ...DEFAULT_DATA, ...JSON.parse(raw) } : { ...DEFAULT_DATA };
+      } catch {
+        return { ...DEFAULT_DATA };
+      }
+    }
+
+    function renderPage() {
+      const d = loadData();
+      document.title = `${d.name} — Компьютерный клуб`;
+      document.getElementById("ui-name").textContent = d.name;
+      document.getElementById("ui-subtitle").textContent = d.subtitle;
+      document.getElementById("btn-wa").href = d.wa;
+      document.getElementById("btn-tt").href = d.tt;
+      document.getElementById("btn-2gis").href = d.gis;
+
+      const wifiSec = document.getElementById("wifi-section");
+      if (d.wifiEnabled) {
+        wifiSec.classList.remove("hidden");
+        document.getElementById("ui-wifi-name").textContent = d.wifiName || "Legion_WiFi";
+        document.getElementById("ui-wifi-pass").textContent = d.wifiPass || "—";
+      } else {
+        wifiSec.classList.add("hidden");
+      }
+
+      const tipsBtn = document.getElementById("btn-tips");
+      if (d.tipsEnabled) {
+        tipsBtn.classList.remove("hidden");
+        tipsBtn.href = d.tipsUrl || "#";
+      } else {
+        tipsBtn.classList.add("hidden");
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-text").textContent = msg;
+      toast.classList.remove("opacity-0");
+      toast.classList.add("opacity-100");
+      setTimeout(() => {
+        toast.classList.remove("opacity-100");
+        toast.classList.add("opacity-0");
+      }, 2000);
+    }
+
+    function copyWifiPass() {
+      const pass = loadData().wifiPass;
+      const tempInput = document.createElement("textarea");
+      tempInput.value = pass;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempInput);
+      showToast("Пароль Wi-Fi скопирован!");
+    }
+
+    function openPinModal() {
+      const modal = document.getElementById("pin-modal");
+      const input = document.getElementById("pin-input");
+      document.getElementById("pin-error").classList.add("hidden");
+      input.value = "";
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closePinModal() {
+      const modal = document.getElementById("pin-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function verifyPin() {
+      const val = document.getElementById("pin-input").value.trim();
+      if (val !== OWNER_PIN) {
+        document.getElementById("pin-error").classList.remove("hidden");
+        return;
+      }
+      closePinModal();
+      openEditModal();
+    }
+
+    document.getElementById("pin-input").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") verifyPin();
+    });
+
+    function toggleExtraFields() {
+      const wifiOn = document.getElementById("in-wifi-enabled").checked;
+      const tipsOn = document.getElementById("in-tips-enabled").checked;
+      document.getElementById("extra-wifi-fields").classList.toggle("hidden", !wifiOn);
+      document.getElementById("extra-tips-fields").classList.toggle("hidden", !tipsOn);
+    }
+
+    function openEditModal() {
+      const d = loadData();
+      document.getElementById("in-name").value = d.name;
+      document.getElementById("in-subtitle").value = d.subtitle;
+      document.getElementById("in-wa").value = d.wa;
+      document.getElementById("in-tt").value = d.tt;
+      document.getElementById("in-gis").value = d.gis;
+      document.getElementById("in-wifi-enabled").checked = d.wifiEnabled;
+      document.getElementById("in-wifi-name").value = d.wifiName;
+      document.getElementById("in-wifi-pass").value = d.wifiPass;
+      document.getElementById("in-tips-enabled").checked = d.tipsEnabled;
+      document.getElementById("in-tips-url").value = d.tipsUrl;
+      toggleExtraFields();
+
+      const modal = document.getElementById("edit-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeEditModal() {
+      const modal = document.getElementById("edit-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function saveSettings() {
+      const updated = {
+        name: document.getElementById("in-name").value.trim() || DEFAULT_DATA.name,
+        subtitle: document.getElementById("in-subtitle").value.trim() || DEFAULT_DATA.subtitle,
+        wa: document.getElementById("in-wa").value.trim() || DEFAULT_DATA.wa,
+        tt: document.getElementById("in-tt").value.trim() || DEFAULT_DATA.tt,
+        gis: document.getElementById("in-gis").value.trim() || DEFAULT_DATA.gis,
+        wifiEnabled: document.getElementById("in-wifi-enabled").checked,
+        wifiName: document.getElementById("in-wifi-name").value.trim() || DEFAULT_DATA.wifiName,
+        wifiPass: document.getElementById("in-wifi-pass").value.trim() || DEFAULT_DATA.wifiPass,
+        tipsEnabled: document.getElementById("in-tips-enabled").checked,
+        tipsUrl: document.getElementById("in-tips-url").value.trim() || DEFAULT_DATA.tipsUrl
+      };
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+      renderPage();
+      closeEditModal();
+      showToast("Изменения сохранены!");
+    }
+
+    renderPage();
+  </script>
+</body>
+</html>
